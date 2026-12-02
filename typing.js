@@ -7,10 +7,10 @@ const phrases = [
 
 const target = document.getElementById("typed-role");
 
-const typeSpeed = 75;     // ms per character when typing
-const deleteSpeed = 40;   // ms per character when deleting
-const holdAfterType = 1600; // pause after finishing a phrase
-const holdAfterDelete = 350; // short pause before typing the next phrase
+const typeSpeed = 75;
+const deleteSpeed = 40;
+const holdAfterType = 1600;
+const holdAfterDelete = 350;
 
 let phraseIndex = 0;
 let charIndex = 0;
@@ -46,3 +46,24 @@ function tick() {
 }
 
 tick();
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("header nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop - 150;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === `#${current}`) {
+      link.classList.add("active");
+    }
+  });
+});
