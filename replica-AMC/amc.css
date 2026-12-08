@@ -1,0 +1,686 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1f2025;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.book {
+    width: 92%;
+    height: 90%;
+    display: flex;
+}
+
+.book .left {
+    width: 20%;
+    height: 100%;
+    position: relative;
+    background-color: #26282e;
+}
+
+.book .right {
+    width: 80%;
+    height: 100%;
+    position: relative;
+    padding: 10px 40px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 20px;
+}
+
+.book .left img {
+    width: 100%;
+    height: 58%;
+    object-fit: cover;
+}
+
+.book .left .play {
+    position: relative;
+    left: calc(50% - 22.5px);
+    top: -25px;
+    background-color: #fd6565;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: 0 0 20px #fd6565;
+    transition: 0.3s linear;
+    cursor: pointer;
+}
+
+.book .left .play:hover {
+    transform: rotate(360deg);
+}
+
+.book .left .cont {
+    color: #fff;
+    padding: 0 20px;
+}
+
+.book .left .cont h6 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.book .left .cont p {
+    font-size: 11px;
+    color: #b8b8b8;
+    margin-bottom: 10px;
+}
+
+/* ---------- BACKGROUND LAYERS (poster, video, gradient) ---------- */
+
+.book .right::before {
+    position: absolute;
+    content: '';
+    width: 95%;
+    height: 250px;
+    top: 0;
+    left: 2.5%;
+    background: url("hungergames.png") no-repeat center -30px/cover;
+    z-index: -10;
+    border-radius: 20px;
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+}
+
+.book .right:has(.bg_video.playing)::before {
+    opacity: 0;
+}
+
+.book .right .bg_video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    z-index: -9;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.book .right .bg_video.playing {
+    opacity: 0.4;
+}
+
+.book .right::after {
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(0deg, #1f2025 20%, rgba(31, 32, 37, 0.55));
+    z-index: -8;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+/* ---------- HEADER ---------- */
+
+.book .right .head_time {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.book .right .head_time h1 {
+    color: #fff;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+.book .right .head_time .time {
+    color: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.book .right .head_time .time h6 {
+    font-size: 13px;
+    margin-right: 15px;
+    font-weight: 400;
+}
+
+.book .right .head_time .time button {
+    padding: 4px 10px;
+    border-radius: 10px;
+    border: 2px solid #fff;
+    color: #fff;
+    background-color: transparent;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s linear;
+}
+
+.book .right .head_time .time button:hover {
+    background: #fd6565;
+    border-color: #fd6565;
+}
+
+/* ---------- DATE / TYPE ---------- */
+
+.book .right .date_type {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.book .right .date_type .left_card,
+.book .right .date_type .right_card {
+    width: 48%;
+}
+
+.book .right .title {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.book .right .crd {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(184, 184, 184, 0.2);
+    padding: 8px 0;
+    gap: 6px;
+}
+
+.book .right .crd::-webkit-scrollbar {
+    height: 3px;
+    background: rgba(184, 184, 184, 0.2);
+}
+
+.book .right .crd::-webkit-scrollbar-thumb {
+    height: 3px;
+    background: rgba(184, 184, 184, 0.5);
+}
+
+.book .right .crd li {
+    list-style: none;
+    color: #fff;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+}
+
+.book .right .crd li h6:nth-child(1) {
+    font-size: 11px;
+    font-weight: 500;
+    color: #d0d0d0;
+}
+
+.book .right .crd li h6:nth-child(2) {
+    background: transparent;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+    transition: 0.3s linear;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book .right .right_card .crd li h6:nth-child(2) {
+    border-radius: 20px;
+    width: auto;
+    padding: 2px 8px;
+}
+
+.book .right .crd li h6:nth-child(2):hover,
+.book .right .crd li h6.h6_active {
+    background: #fd6565;
+    color: #fff;
+}
+
+/* ---------- SCREEN / SEATS / LEGEND ---------- */
+
+.book .right .screen,
+.book .right .chair,
+.book .right .details {
+    display: none;
+}
+
+.book .right .screen.show {
+    display: flex;
+}
+
+.book .right .chair.show {
+    display: block;
+}
+
+.book .right .details.show {
+    display: flex;
+}
+
+.book .right .screen {
+    position: relative;
+    width: 100%;
+    height: 55px;
+    border-top: 3px solid #fd6565;
+    margin-top: 35px;
+    border-radius: 50% 50% 0 0 / 25px 25px 0 0;
+    box-shadow: inset 0 12px 20px -12px rgba(253, 101, 101, 0.5);
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 6px;
+}
+
+.book .right .chair {
+    width: 95%;
+    margin: 15px auto 0;
+}
+
+.book .right .chair .row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.book .right .chair .row span {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    width: 15px;
+    text-align: center;
+}
+
+.book .right .chair .row li {
+    list-style: none;
+    width: 26px;
+    height: 20px;
+    background: #2e3037;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s linear;
+}
+
+.book .right .chair .row li:hover {
+    background: #adff2f;
+    color: #000;
+    font-weight: 600;
+}
+
+.book .right .chair .row li:nth-child(5),
+.book .right .chair .row li:nth-child(17) {
+    margin-right: 22px;
+}
+
+.book .right .chair .row li.booked {
+    background: #fd6565;
+    cursor: not-allowed;
+}
+
+.book .right .chair .row li.selected {
+    background: #adff2f;
+    color: #000;
+    font-weight: 600;
+}
+
+.book .right .details {
+    width: 100%;
+    margin-top: 25px;
+    align-items: center;
+    justify-content: center;
+}
+
+.book .right .details .details_chair {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.book .right .details .details_chair li {
+    position: relative;
+    list-style: none;
+    color: #6b6e78;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.book .right .details .details_chair li::before {
+    content: '';
+    width: 18px;
+    height: 15px;
+    background: #2e3037;
+    border-radius: 4px;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+.book .right .details .details_chair li:nth-child(2)::before {
+    background: #fd6565;
+}
+
+.book .right .details .details_chair li:nth-child(3)::before {
+    background: #adff2f;
+}
+
+/* ---------- NAV BUTTONS ---------- */
+
+.book .right .nav_btns {
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 20;
+}
+
+.book .right .book_tic {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    background-color: #fd6565;
+    color: #fff;
+    font-size: 16px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 20px #fd6565;
+    transition: 0.3s linear;
+}
+
+.book .right .book_tic.show {
+    display: flex;
+}
+
+.book .right .book_tic:hover:not(:disabled) {
+    transform: scale(1.08);
+}
+
+.book .right .book_tic:disabled {
+    background-color: #2e3037;
+    color: #6b6e78;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ---------- CHECKOUT ---------- */
+
+.book .right .checkout {
+    width: 100%;
+    height: 75%;
+    margin-top: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.book .right .checkout.show {
+    display: flex;
+}
+
+.book .right .checkout .checkout_card {
+    width: 100%;
+    background: #26282e;
+    border-radius: 10px;
+    display: flex;
+    color: #fff;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.book .right .checkout .checkout_left {
+    width: 60%;
+    padding: 25px;
+    border-right: 1px dashed #3e414b;
+}
+
+.book .right .checkout .badge {
+    background: #fd6565;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.book .right .checkout h2 {
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+.book .right .checkout .meta {
+    font-size: 12px;
+    color: #b8b8b8;
+    margin-bottom: 12px;
+}
+
+.book .right .checkout .seat_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.book .right .checkout .seat_tags span {
+    background: #2e3037;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #adff2f;
+}
+
+.book .right .checkout .promo_box label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #d0d0d0;
+}
+
+.book .right .checkout .promo_row {
+    display: flex;
+    gap: 8px;
+}
+
+.book .right .checkout .promo_row input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #3e414b;
+    background: #1f2025;
+    color: #fff;
+    outline: none;
+    font-size: 12px;
+}
+
+.book .right .checkout .promo_row button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    background: #fd6565;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.book .right .checkout .promo_msg {
+    font-size: 11px;
+    margin-top: 6px;
+    color: #adff2f;
+}
+
+.book .right .checkout .checkout_right {
+    width: 40%;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.book .right .checkout .price_line,
+.book .right .checkout .price_total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.book .right .checkout .price_line.discount {
+    display: none;
+    color: #adff2f;
+}
+
+.book .right .checkout .price_line.discount.show {
+    display: flex;
+}
+
+.book .right .checkout .price_total {
+    border-top: 1px solid #3e414b;
+    padding-top: 12px;
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.book .right .checkout .confirm_btn {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #fd6565;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.book .right .checkout .confirm_btn:hover {
+    background: #e25252;
+}
+
+/* ---------- TICKET ---------- */
+
+.book .right .ticket {
+    width: 100%;
+    height: 75%;
+    margin-top: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+.book .right .ticket.show {
+    display: flex;
+}
+
+.book .right .ticket .tic {
+    width: 100%;
+    min-height: 190px;
+    display: flex;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    color: #1f2025;
+}
+
+.book .right .ticket .tic .barcode {
+    width: 30%;
+    background: #f4f4f4;
+    padding: 15px;
+    border-right: 2px dashed #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.book .right .ticket .tic .barcode .card {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.book .right .ticket .tic .barcode .bars {
+    height: 45px;
+    background: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 5px, #000 5px 8px, transparent 8px 10px);
+}
+
+.book .right .ticket .tic .tic_details {
+    width: 70%;
+    padding: 15px 25px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    background: url("hungergames.png") no-repeat center/cover;
+}
+
+.book .right .ticket .tic .tic_details .type {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: #fd6565;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.book .right .ticket .tic .tic_details h1 {
+    font-size: 18px;
+}
+
+.book .right .ticket .tic .tic_details .seat_det {
+    display: flex;
+    gap: 25px;
+}
+
+.book .right .ticket .tic .tic_details .seat_cr h6 {
+    font-size: 10px;
+    color: #fff;
+}
+
+.book .right .ticket .tic .tic_details .seat_cr h2 {
+    font-size: 16px;
+}

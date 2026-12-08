@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="amc.css">
+    <title>booking tickets website</title>
+</head>
+<body>
+    <div class="book">
+        <div class="left">
+            <img src="hungergames.png" alt="The Hunger Games">
+            <div class="play" id="play_btn">
+                <i class="fa-solid fa-play" id="play"></i>
+            </div>
+            <div class="cont">
+                <h6>Directed by</h6>
+                <p>Francis Lawrence</p>
+                <h6>Starring</h6>
+                <p>Joseph Zada, Jesse Plemons, Ralph Fiennes, Elle Fanning, Kieran Culkin, Maya Hawke, Kelvin Harrison Jr., Mckenna Grace, Whitney Peak, Glenn Close, Ben Wang</p>
+                <h6>Edited by</h6>
+                <p>Mark Yoshikawa</p>
+            </div>
+        </div>
+
+        <div class="right">
+            <video id="bg_video" class="bg_video" loop muted playsinline preload="auto">
+                <source src="hungergames.mp4" type="video/mp4">
+            </video>
+
+            <div class="head_time">
+                <h1>The Hunger Games: Sunrise on the Reaping</h1>
+                <div class="time">
+                    <h6><i class="fa-regular fa-clock"></i> 142 minutes</h6>
+                    <button>PG-13</button>
+                </div>
+            </div>
+
+            <div class="date_type">
+                <div class="left_card">
+                    <h6 class="title">Thursday 4 May</h6>
+                    <div class="card_month crd">
+                        <li><h6>Mon</h6><h6>20</h6></li>
+                        <li><h6>Tue</h6><h6>21</h6></li>
+                        <li><h6>Wed</h6><h6>22</h6></li>
+                        <li><h6>Thu</h6><h6>23</h6></li>
+                        <li><h6>Fri</h6><h6>24</h6></li>
+                        <li><h6>Sat</h6><h6>25</h6></li>
+                        <li><h6>Sun</h6><h6>26</h6></li>
+                        <li><h6>Mon</h6><h6>27</h6></li>
+                        <li><h6>Tue</h6><h6>28</h6></li>
+                        <li><h6>Wed</h6><h6>29</h6></li>
+                        <li><h6>Thu</h6><h6>30</h6></li>
+                        <li><h6>Fri</h6><h6>1</h6></li>
+                    </div>
+                </div>
+
+                <div class="right_card">
+                    <h6 class="title">Show Time</h6>
+                    <div class="card_month crd">
+                        <li><h6>2D</h6><h6>10:00</h6></li>
+                        <li><h6>2D</h6><h6>12:30</h6></li>
+                        <li><h6>2D</h6><h6>14:00</h6></li>
+                        <li><h6>2D</h6><h6>17:00</h6></li>
+                        <li><h6>2D</h6><h6>18:00</h6></li>
+                        <li><h6>3D</h6><h6>20:00</h6></li>
+                        <li><h6>3D</h6><h6>10:00</h6></li>
+                        <li><h6>4DX</h6><h6>21:00</h6></li>
+                        <li><h6>4DX</h6><h6>22:30</h6></li>
+                        <li><h6>4DX</h6><h6>12:00</h6></li>
+                        <li><h6>4DX</h6><h6>12:30</h6></li>
+                    </div>
+                </div>
+            </div>
+
+            <div class="screen" id="screen">Screen</div>
+
+            <div class="chair" id="chair"></div>
+
+            <div class="details" id="det">
+                <div class="details_chair">
+                    <li>Available</li>
+                    <li>Booked</li>
+                    <li>Selected</li>
+                </div>
+            </div>
+
+            <div class="checkout" id="checkout">
+                <div class="checkout_card">
+                    <div class="checkout_left">
+                        <span class="badge">ORDER SUMMARY</span>
+                        <h2>The Hunger Games: Sunrise on the Reaping</h2>
+                        <p class="meta" id="checkout_meta">2D • May 24 • 12:00</p>
+                        <div class="seat_tags" id="checkout_seats"></div>
+
+                        <div class="promo_box">
+                            <label for="promo_input">Promo Code (Try <strong>FREE100</strong>)</label>
+                            <div class="promo_row">
+                                <input type="text" id="promo_input" placeholder="Enter promo code...">
+                                <button type="button" id="apply_promo">Apply</button>
+                            </div>
+                            <p class="promo_msg" id="promo_msg"></p>
+                        </div>
+                    </div>
+
+                    <div class="checkout_right">
+                        <div class="price_line">
+                            <span>Tickets (<span id="ticket_count">0</span>)</span>
+                            <span id="subtotal_price">$0.00</span>
+                        </div>
+                        <div class="price_line">
+                            <span>Booking Fee</span>
+                            <span id="fee_price">$0.00</span>
+                        </div>
+                        <div class="price_line discount" id="discount_row">
+                            <span>Promo (FREE100)</span>
+                            <span id="discount_price">-$0.00</span>
+                        </div>
+                        <div class="price_total">
+                            <span>Total</span>
+                            <span id="total_price">$0.00</span>
+                        </div>
+                        <button type="button" class="confirm_btn" id="confirm_checkout">
+                            Pay & Unlock Next <i class="fa-solid fa-ticket"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket" id="ticket">
+                <img src="hungergames.png" alt="The Hunger Games Ticket" class="ticket_img">
+            </div>
+
+            <div class="nav_btns">
+                <button class="book_tic" id="back_btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button class="book_tic" id="next_btn">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <!-- Background video play/pause -->
+    <script>
+        const playBtn = document.getElementById('play_btn');
+        const playIcon = document.getElementById('play');
+        const bgVideo = document.getElementById('bg_video');
+
+        playBtn.addEventListener('click', () => {
+            if (bgVideo.paused) {
+                bgVideo.play().then(() => {
+                    bgVideo.classList.add('playing');
+                    playIcon.classList.replace('fa-play', 'fa-pause');
+                }).catch(err => {
+                    console.error('Video failed to play:', err);
+                });
+            } else {
+                bgVideo.pause();
+                bgVideo.classList.remove('playing');
+                playIcon.classList.replace('fa-pause', 'fa-play');
+            }
+        });
+    </script>
+</body>
+</html>
