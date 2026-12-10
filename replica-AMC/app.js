@@ -24,6 +24,21 @@ const promoInput = document.getElementById('promo_input');
 const applyPromoBtn = document.getElementById('apply_promo');
 const promoMsg = document.getElementById('promo_msg');
 const confirmCheckoutBtn = document.getElementById('confirm_checkout');
+const popup = document.getElementById("welcomePopup");
+const closeBtn = document.getElementById("closePopupBtn");
+
+// Close when clicking the button
+closeBtn.addEventListener("click", () => {
+  popup.style.display = "none";
+});
+
+// Optional: Close when clicking outside the pop-up box
+popup.addEventListener("click", (event) => {
+  if (event.target === popup) {
+    popup.style.display = "none";
+  }
+});
+
 
 let selectedDate = null;
 let selectedTime = null;
